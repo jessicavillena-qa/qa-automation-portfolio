@@ -1,0 +1,31 @@
+# Matriz de trazabilidad
+
+Esta matriz relaciona cada requerimiento funcional con las historias y los criterios de aceptación que lo cubren. Se actualizará cuando se creen los casos de prueba y se registren los resultados y defectos durante la ejecución.
+
+| RF | Resumen | Fuente | HU | CA | CP | Resultado | Defectos |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RF-001 | Comprobar el estado del servicio | Documentación | HU-008 | CA-008.1, CA-008.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-002 | Consultar la lista de identificadores de reservas | Documentación | HU-002 | CA-002.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-003 | Filtrar reservas por nombre | Documentación | HU-002 | CA-002.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-004 | Filtrar reservas por fechas | Documentación | HU-002 | CA-002.3, CA-002.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-005 | Consultar una reserva por identificador y obtener sus campos documentados | Documentación | HU-003 | CA-003.1, CA-003.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-006 | Obtener los campos documentados de una reserva | Documentación | HU-003 | CA-003.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-007 | Obtener un token de autenticación | Documentación | HU-004 | CA-004.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-008 | Crear una reserva | Documentación | HU-001 | CA-001.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-009 | Actualizar una reserva completa | Documentación | HU-005 | CA-005.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-010 | Actualizar parcialmente una reserva | Documentación | HU-006 | CA-006.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-011 | Eliminar una reserva | Documentación | HU-007 | CA-007.1, CA-007.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-012 | Requerir autenticación para PUT, PATCH y DELETE | Documentación | HU-005, HU-006, HU-007 | CA-005.2, CA-006.2, CA-007.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-013 | Comprobar el comportamiento ante credenciales inválidas | Convención; por verificar | HU-004 | CA-004.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-014 | Usar el mecanismo de autenticación documentado | Documentación | HU-005, HU-006, HU-007 | CA-005.1, CA-006.1, CA-007.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-015 | Comprobar la consulta con un identificador inexistente | Convención; por verificar | HU-003 | CA-003.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-016 | Rechazar la creación con datos requeridos ausentes o inválidos | Convención; por verificar | HU-001 | CA-001.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-017 | Comprobar actualización o eliminación con un identificador inexistente | Convención; por verificar | HU-005, HU-006, HU-007 | CA-005.3, CA-006.5, CA-007.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-018 | Comprobar el rechazo de actualizaciones con datos inválidos | Convención; por verificar | HU-005, HU-006 | CA-005.4, CA-006.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-019 | Comprobar si PATCH conserva los campos omitidos | Convención; por verificar | HU-006 | CA-006.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-020 | Crear una reserva y comprobar que luego puede consultarse con sus datos | Convención; por verificar | HU-001 | CA-001.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+
+## Cobertura
+
+- **Requerimientos con historias y criterios asociados:** 20 de 20.
+- **Requerimientos sin criterios asociados:** ninguno, según la relación propuesta.
