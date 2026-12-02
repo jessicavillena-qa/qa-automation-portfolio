@@ -30,11 +30,11 @@ Las expectativas de entradas inválidas, credenciales incorrectas o recursos ine
 | RF-013 | Si las credenciales de autenticación son incorrectas, el sistema no debe entregar un token válido. | `POST /auth` | Convención; por verificar | Media |
 | RF-014 | Si una operación protegida se envía sin autenticación o con autenticación inválida, el sistema debe rechazarla. | `PUT`, `PATCH`, `DELETE /booking/:id` | Convención; por verificar | Alta |
 | RF-015 | Si se consulta un ID inexistente, el sistema no debe devolver una reserva como si existiera y debe informar el error. | `GET /booking/:id` | Convención; por verificar | Media |
-| RF-016 | 	Si una solicitud de creación contiene datos requeridos ausentes o inválidos, el sistema debe rechazarla y no crear la reserva. | `POST /booking` | Convención; por verificar | Alta |
+| RF-016 | Si una solicitud de creación contiene datos requeridos ausentes o inválidos, el sistema debe rechazarla y no crear la reserva. | `POST /booking` | Convención; por verificar | Alta |
 | RF-017 | Si se intenta actualizar o eliminar un ID inexistente, el sistema debe informar que el recurso no existe y no crear ni modificar otra reserva. | `PUT /booking/:id`, `PATCH /booking/:id`, `DELETE /booking/:id` | Convención; por verificar | Media |
-| RF-018 | 	Si una solicitud de actualización (PUT o PATCH) contiene datos inválidos, el sistema debe rechazarla sin aplicar cambios parciales. El código HTTP y la respuesta exacta quedan por verificar. | `PUT /booking/:id`, `PATCH /booking/:id` | Convención; por verificar | Alta |
-| RF-019 | 	En una actualización parcial (PATCH), los campos que no se envían deben conservar su valor anterior. | `PATCH /booking/:id` | Convención; por verificar | Alta |
-| RF-020 | 	Una reserva creada con todos los campos documentados debe poder consultarse con el identificador devuelto, y los datos obtenidos deben coincidir con los enviados. | `POST /booking`, `GET /booking/:id` | Convención; por verificar | Alta |
+| RF-018 | Si una solicitud de actualización (PUT o PATCH) contiene datos inválidos, el sistema debe rechazarla sin aplicar cambios parciales. El código HTTP y la respuesta exacta quedan por verificar. | `PUT /booking/:id`, `PATCH /booking/:id` | Convención; por verificar | Alta |
+| RF-019 | En una actualización parcial (PATCH), los campos que no se envían deben conservar su valor anterior. | `PATCH /booking/:id` | Convención; por verificar | Alta |
+| RF-020 | Una reserva creada con todos los campos documentados debe poder consultarse con el identificador devuelto, y los datos obtenidos deben coincidir con los enviados. | `POST /booking`, `GET /booking/:id` | Convención; por verificar | Alta |
 
 ## 3. Comportamientos no documentados
 
