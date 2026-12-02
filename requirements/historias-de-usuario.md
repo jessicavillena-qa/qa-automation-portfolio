@@ -4,7 +4,7 @@
 
 Estas historias de usuario son derivadas de la documentación oficial de Restful-Booker y de las observaciones realizadas durante la exploración del servicio. No fueron recibidas de un cliente.
 
-Los roles por ejemplo, “consumidor de la API” son una interpretación para expresar quién podría necesitar cada operación; no son perfiles definidos por el proveedor del servicio. Los criterios describen resultados que se comprobarán mediante solicitudes manuales en Postman. Cuando la documentación no especifica un código HTTP, se indica que queda por verificar.
+Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpretación para expresar quién podría necesitar cada operación; no son perfiles definidos por el proveedor del servicio. Los criterios describen resultados que se comprobarán mediante solicitudes manuales en Postman. Cuando la documentación no especifica un código HTTP, se indica que queda por verificar.
 
 ### HU-001: Crear una reserva
 
