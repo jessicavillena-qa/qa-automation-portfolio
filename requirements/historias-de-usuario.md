@@ -14,9 +14,10 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-001.1 — Documentado:** Dado que envío los campos de una reserva, cuando solicito crearla, entonces la respuesta incluye el identificador y los datos de la reserva según el formato documentado.
-- **CA-001.2 — Por verificar:** Dado que envío una solicitud de creación con un campo requerido ausente, cuando solicito crearla, entonces el sistema rechaza la solicitud y no crea la reserva. El comportamiento y el código HTTP quedan por verificar.
-- **CA-001.3 — Por verificar:** Dado que creé una reserva y obtuve su identificador, cuando la consulto con ese identificador, entonces se espera que los datos obtenidos coincidan con los enviados. Esta comparación queda por verificar.
+- **CA-001.1 — Documentado:** Dado que envío una solicitud con todos los campos documentados de una reserva y valores válidos, cuando solicito crearla, entonces el sistema devuelve un identificador  y  contiene los datos enviados.
+- **CA-001.2 — Por verificar:** Dado que envió una solicitud cuando tengo un dato inválido 
+(ausencia del apellido requerido), entonces el sistema rechaza la solicitud.
+- **CA-001.3 — Por verificar:** Dado que creé una reserva y obtuve su identificador, cuando solicito consultarla, entonces comparo los campos devueltos con los que envié. La coincidencia entre ambas respuestas queda por verificar.
 
 ### HU-002: Consultar la lista de reservas
 
@@ -26,10 +27,12 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-002.1 — Documentado:** Dado que envío una solicitud sin filtros, cuando consulto, entonces la respuesta contiene una lista de identificadores de reservas.
-- **CA-002.2 — Documentado:** Dado que envío uno de los filtros por nombre documentados, cuando consulto con ese parámetro, entonces la respuesta corresponde al filtro enviado.
-- **CA-002.3 — Documentado:** Dado que envío uno o más filtros por fecha documentados, cuando consulto con esos parámetros, entonces la respuesta corresponde a los filtros enviados.
-- **CA-002.4 — Por verificar:** Dado que envío un filtro sin coincidencias, cuando consulto la lista, entonces el sistema no debe mostrar ningun dato. El resultado esperado queda por verificar.
+- **CA-002.1 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reservas sin ningún filtro, entonces el sistema devuelve una lista de objetos que contienen todos los campos completos de la lista.
+- **CA-002.2 — Documentado:** Dado que existe una reserva y  envío autenticación válida, cuando consulto la lista de reserva con el filtro (por ejemplo de nombre) con un valor que corresponde a una reserva, entonces el sistema devuelve las reservas que contienen los datos del filtro enviado.
+- **CA-002.3 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva y envío con el valor de fecha (en formato CCYY-MM-DD), entonces el sistema devuelve las reservas que cumplen la condición de fecha de entrada descrita por la documentación.
+- **CA-002.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva con un filtro para el que no hay coincidencias, entonces el sistema no muestra ninguna reserva. La documentación no especifica la representación de una lista sin coincidencias.
+- **CA-002.5 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reservas y envío el filtro (por ejemplo, apellido) con un valor que corresponde a una reserva, entonces el sistema devuelve las reservas que corresponden al filtro enviado.
+
 
 ### HU-003: Consultar una reserva
 
@@ -39,9 +42,9 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-003.1 — Documentado:** Dado que tengo el identificador de una reserva existente, cuando envío entonces la respuesta contiene los datos de esa reserva.
-- **CA-003.2 — Documentado:** Dado que consulto una reserva existente, cuando recibo la respuesta, entonces puedo identificar los campos documentados.
-- **CA-003.3 — Por verificar:** Dado que consulto un identificador inexistente, cuando envío, entonces el sistema no debe mostrarme nada. El comportamiento esperado y el código HTTP quedan por verificar, la documentación no los especifica.
+- **CA-003.1 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva.
+- **CA-003.2 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva con sus datos.
+- **CA-003.3 — Por verificar:** Dado que tengo el identificador que no corresponde a una reserva existente y envío autenticación válida, cuando solicitó consultar la reserva, entonces el sistema informa que el recurso no existe. La documentación consultada no especifica una respuesta de error para este caso.
 
 ### HU-004: Obtener un token de autenticación
 
@@ -51,9 +54,9 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-004.1 — Documentado:** Dado que envío credenciales válidas, cuando solicito autenticación, entonces la respuesta contiene un token conforme al formato documentado.
-- **CA-004.2 — Documentado:** Dado que obtuve un token válido, cuando lo envío según el mecanismo documentado en una operación protegida, entonces la solicitud se procesa de acuerdo con esa operación.
-- **CA-004.3 — Por verificar:** Dado que envío credenciales inválidas, cuando solicito autenticación, entonces registro la respuesta observada. El comportamiento esperado y el código HTTP quedan por verificar, la documentación no los especifica.
+- **CA-004.1 — Documentado:** Dado que envío credenciales válidas, descritas por la documentación, cuando solicitó autenticación, entonces el sistema devuelve un identificador de autenticación.
+- **CA-004.2 — Documentado:** Dado que tengo autenticación válida descrita, cuando envío una solicitud en una operación protegida, entonces el sistema permite que la solicitud se procese de acuerdo con la operación.
+- **CA-004.3 — Por verificar:** Dado que envío credenciales inválidas, cuando solicitó autenticación con un nombre de usuario incorrecto y mantengo los demás datos de la solicitud válidos, entonces el sistema rechaza la solicitud de registro de autenticación. La respuesta para credenciales inválidas no está especificada en la documentación consultada.
 
 ### HU-005: Actualizar una reserva completa
 
@@ -63,10 +66,11 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-005.1 — Documentado:** Dada una reserva existente, autenticación válida y un cuerpo con los datos requeridos, cuando envío, entonces la respuesta contiene los datos actualizados de la reserva.
-- **CA-005.2 — Documentado:** Dada una solicitud sin autenticación válida, cuando intento actualizar la reserva, entonces el sistema rechaza y no actualiza la reserva. El código HTTP esperado queda por verificar, la documentación no lo especifica.
-- **CA-005.3 — Por verificar:** Dado que uso un identificador inexistente, cuando intento actualizar la reserva, entonces el sistema lo rechaza. El comportamiento esperado y el código HTTP quedan por verificar.
-- **CA-005.4 — Por verificar:** Dado que envío datos inválidos o requeridos ausentes, cuando intento actualizar la reserva, entonces compruebo si la solicitud se rechaza y si la reserva queda sin cambios. El comportamiento y el código HTTP quedan por verificar.
+- **CA-005.1 — Documentado:** Dado que existe una reserva y envío una autenticación válida, cuando solicito actualizarla con una actualización completa (PUT) que incluye todos los campos, entonces el sistema devuelve la reserva con los datos que envié.
+- **CA-005.2 — Por verificar:** Dado que existe una reserva y no envío autenticación válida, cuando solicito actualizarla, entonces el sistema rechaza la solicitud y la reserva conserva sus datos. El código HTTP queda por verificar.
+- **CA-005.3 — Por verificar:** Dado que envío autenticación válida y un identificador que no corresponde a ninguna reserva, cuando solicito actualizar esa reserva, entonces el sistema informa que el recurso no existe, no crea una reserva nueva y no modifica ninguna otra. El código HTTP queda por verificar.
+- **CA-005.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando envío una actualización con un dato inválido (por ejemplo, un precio escrito con letras), entonces el sistema rechaza la solicitud y la reserva conserva sus datos anteriores. El código HTTP queda por verificar.
+- **CA-005.5 — Por verificar:** (nuevo, resultado de dividir el 5.4): Dado que existe una reserva y envío autenticación válida, cuando envío una actualización sin un campo requerido (por ejemplo, sin el apellido), entonces el sistema rechaza la solicitud y la reserva conserva sus datos anteriores. El código HTTP queda por verificar.
 
 ### HU-006: Actualizar una reserva parcialmente
 
@@ -76,11 +80,11 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-006.1 — Documentado:** Dada una reserva existente, autenticación válida y un cuerpo parcial, cuando envío, entonces la respuesta contiene la reserva actualizada.
-- **CA-006.2 — Documentado:** Dada una solicitud sin autenticación válida, cuando intento actualizar parcialmente la reserva, entonces el sistema rechaza la solicitud. El código HTTP esperado queda por verificar si la documentación no lo especifica.
-- **CA-006.3 — Por verificar:** Dado que envío solo algunos campos, cuando consulto la reserva, entonces compruebo si los campos omitidos conservan sus valores anteriores.
-- **CA-006.4 — Por verificar:** Dado que envío un valor inválido, cuando intento actualizar parcialmente la reserva, entonces compruebo si la solicitud se rechaza y si no aplica cambios parciales. El comportamiento y el código HTTP quedan por verificar.
-- **CA-006.5 — Por verificar:** Dado que uso un identificador inexistente, cuando intento actualizar parcialmente la reserva, entonces registro la respuesta observada. El comportamiento esperado y el código HTTP quedan por verificar.
+- **CA-006.1 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando envío un identificador válido de una reserva con un cuerpo parcial que incluye un campo documentado, entonces el sistema devuelve la reserva con los datos enviados.
+- **CA-006.2 — Por verificar:** Dado que existe una reserva y envío autenticación inválida, cuando solicitó actualizarla, entonces el sistema rechaza la solicitud y conserva los datos. El código HTTP queda por verificar.
+- **CA-006.3 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando envío una actualización que modifica un campo (por ejemplo,apellido) de la reserva, entonces el sistema actualiza el campo (apellido) devolviendo su valor actualizado. La conservación del campo omitido queda por verificar. 
+- **CA-006.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando envío un identificador válido de una reserva con un campo inválido (por ejemplo, precio total), entonces el sistema rechaza la solicitud y la reserva conserva sus datos anteriores. El código HTTP queda por verificar.
+- **CA-006.5 — Por verificar:** Dado una autenticación válida y existe una reserva, cuando envío un identificador no válido de una reserva que modifica un campo (por ejemplo, nombre), entonces el sistema informa que el recurso no existe, no modifique ninguna reserva y no crea ninguna otra; el resultado y el código HTTP quedan por verificar.
 
 ### HU-007: Eliminar una reserva
 
@@ -90,10 +94,10 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-007.1 — Documentado:** Dada una reserva existente y autenticación válida, cuando envío , entonces el sistema procesa la solicitud de eliminación según la operación documentada. El código HTTP queda por verificar, la documentación no lo especifica.
-- **CA-007.2 — Documentado:** Dada una solicitud sin autenticación válida, cuando intento eliminar la reserva, entonces el sistema aplica el requisito de autenticación documentado. El código HTTP esperado queda por verificar, la documentación no lo especifica.
-- **CA-007.3 — Por verificar:** Dado que elimino una reserva, cuando luego consulto su identificador, entonces compruebo si la reserva dejó de estar disponible.
-- **CA-007.4 — Por verificar:** Dado que intento eliminar un identificador inexistente, cuando envío la solicitud, entonces registro la respuesta observada. El comportamiento esperado y el código HTTP quedan por verificar.
+- **CA-007.1 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando envío un identificador válido de una reserva, entonces el sistema elimina la reserva y devuelve un mensaje de éxito.
+- **CA-007.2 — Por verificar:** Dado que existe una reserva y envío autenticación inválida, cuando envío un identificador válido de una reserva, entonces el sistema rechaza la solicitud y la reserva conserva sus datos. 
+- **CA-007.3 — Por verificar:** Dado que existe una reserva eliminada y envió una autenticación válida, cuando consultó la reserva con su identificador, entonces el sistema informa que la reserva ya no existe; el código y el cuerpo quedan por verificar.
+- **CA-007.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando envío un identificador que no corresponde a ninguna reserva, entonces el sistema informa que el recurso no existe y no elimina otras reservas; el resultado y el código HTTP quedan por verificar.
 
 ### HU-008: Comprobar el estado del servicio
 
@@ -103,5 +107,5 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-008.1 — Documentado:** Dado que tengo acceso a la dirección base del servicio, cuando envío `GET /ping`, entonces recibo la respuesta de la operación de comprobación de estado.
+- **CA-008.1 — Documentado:** Dado que el servicio está disponible, cuando envío `GET /ping`, entonces el sistema devuelve `201 Created`.
 - **CA-008.2 — Por verificar:** Dado que envío `GET /ping`, cuando registro el resultado en Postman, entonces anoto el código HTTP, el tiempo y el cuerpo observados. El código esperado queda por verificar si la documentación no lo especifica.
