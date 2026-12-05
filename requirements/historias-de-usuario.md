@@ -23,7 +23,7 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Historia:** Como administrador del hotel, quiero consultar la lista de identificadores de reservas y aplicar los filtros documentados, para localizar reservas que cumplan mis criterios.
 
-**Requerimientos relacionados:** RF-002, RF-003, RF-004
+**Requerimientos relacionados:** RF-002, RF-003, RF-004, RF-006
 
 **Criterios de aceptación:**
 
@@ -50,7 +50,7 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Historia:** Como administrador del hotel, quiero obtener un token con credenciales válidas, para autenticarme en las operaciones protegidas.
 
-**Requerimientos relacionados:** RF-007, RF-013
+**Requerimientos relacionados:** RF-007, RF-012, RF-013
 
 **Criterios de aceptación:**
 
