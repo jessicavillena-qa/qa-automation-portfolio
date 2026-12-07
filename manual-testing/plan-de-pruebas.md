@@ -154,6 +154,15 @@ Cada reporte incluirá:
 - Evidencias sanitizadas.
 - Severidad y estado de seguimiento.
 
+### Estados de seguimiento
+
+| Estado | Significado |
+|---|---|
+| **Nuevo** | El hallazgo acaba de registrarse y todavía no se ha repetido la prueba para confirmar su reproducibilidad. |
+| **Reproducido** | Al repetir la prueba con las mismas condiciones, se obtuvo el mismo resultado inesperado. |
+| **Documentado** | El hallazgo reproducido tiene descripción, pasos y evidencia suficientes. Como Restful-Booker es un servicio de terceros, el proyecto no controla su corrección; el seguimiento del hallazgo termina aquí. Este estado no significa que el proveedor lo haya corregido. |
+| **Descartado** | La revisión determinó que el comportamiento observado es el esperado o está respaldado por la fuente aplicable. Se registra la razón y se cierra el seguimiento. |
+
 Si la expectativa está marcada **Por verificar** y no existe una regla aprobada, se registrará primero como observación exploratoria. Se clasificará como defecto cuando exista una expectativa verificable que el comportamiento incumpla.
 
 ### Niveles de severidad
