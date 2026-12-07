@@ -177,6 +177,18 @@ La severidad describe el impacto del defecto. La prioridad de corrección, si se
 
 ## 9. Riesgos
 
+Las escalas siguientes son cualitativas y específicas de este plan; no representan mediciones estadísticas.
+
+| Nivel | Probabilidad | Impacto |
+|---|---|---|
+| **Alta** | Se considera probable que ocurra con frecuencia bajo las condiciones descritas. | Podría afectar una operación principal, la seguridad o la integridad de los datos. |
+| **Media** | Puede ocurrir ocasionalmente. | Podría afectar una función, pero su alcance es limitado o existe una alternativa. |
+| **Baja** | Es improbable, aunque posible. | El efecto sería menor y no impediría las funciones principales. |
+
+### Riesgos del proyecto
+
+Estos riesgos pueden dificultar la planificación o ejecución de las pruebas.
+
 | Riesgo | Probabilidad | Impacto | Mitigación |
 |---|---|---|---|
 | El servicio compartido cambia o reinicia sus datos entre ejecuciones. | Alta | Medio | Crear datos propios por caso, registrar sus IDs y no depender de reservas preexistentes. |
@@ -186,6 +198,26 @@ La severidad describe el impacto del defecto. La prioridad de corrección, si se
 | Una solicitud modifica o elimina una reserva ajena en el servicio compartido. | Baja | Alto | Usar únicamente IDs creados para la prueba; confirmar el ID y el método antes de enviar `PUT`, `PATCH` o `DELETE`. |
 | Un token o credencial aparece en un archivo o captura versionada. | Baja | Alto | Mantenerlos en variables locales, sanitizar evidencias y revisar los archivos antes de incorporarlos al repositorio. |
 | Una diferencia de tiempo se interpreta como defecto de rendimiento sin existir umbral documentado. | Media | Bajo | Registrar los tiempos como observaciones puntuales; no declarar fallo de rendimiento sin un criterio aprobado. |
+
+### Riesgos del producto
+
+Estos riesgos representan posibles problemas de calidad de Restful-Booker. Son hipótesis para orientar las pruebas, no defectos ya observados.
+
+| Riesgo | Probabilidad | Impacto | RF relacionados | Efecto en las pruebas |
+|---|---|---|---|---|
+| Las operaciones de modificación o eliminación aceptan solicitudes sin autenticación válida. | Media | Alto | RF-012, RF-014 | Los casos de autenticación de `PUT`, `PATCH` y `DELETE` tendrán **prioridad Alta** y se ejecutarán primero. |
+| Una reserva creada no puede recuperarse con el identificador devuelto o sus campos no coinciden con los enviados. | Media | Alto | RF-008, RF-020 | Los casos de creación seguida de consulta tendrán **prioridad Alta** e incluirán comparación de los campos. |
+| Los filtros de la lista devuelven IDs que no corresponden a los criterios enviados. | Media | Medio | RF-003, RF-004 | Se probará cada filtro de nombre y fecha con datos controlados; prioridad **Media**, salvo que la evaluación durante el diseño indique mayor impacto. |
+| Una reserva eliminada continúa apareciendo o puede consultarse como si existiera. | Media | Alto | RF-011, RF-017 | Los casos de eliminación y consulta posterior tendrán **prioridad Alta** y usarán una reserva creada para la prueba. |
+| Un `PATCH` borra campos omitidos o una actualización inválida altera datos de la reserva. | Media | Alto | RF-018, RF-019 | Los casos compararán los datos antes y después de actualizar; tendrán **prioridad Alta**. |
+
+> **Nota sobre la estimación:** las probabilidades e impactos de esta sección son estimaciones iniciales, no resultados observados ni valores estadísticos. Se revisarán después de ejecutar las pruebas y obtener evidencia.
+
+### Uso de los riesgos del producto para priorizar casos
+
+En la tarea 4.6, cada caso se asociará con el riesgo de producto que ayuda a mitigar. Los casos que cubran riesgos de impacto alto como autenticación, integridad de reservas y eliminación recibirán prioridad alta y se ejecutarán primero. Los demás se priorizarán según el nivel de riesgo estimado y la cobertura restante.
+
+Este enfoque aplica pruebas basadas en riesgos; la prioridad podrá ajustarse cuando haya nuevos resultados o información.
 
 ## 10. Entregables y seguimiento
 
