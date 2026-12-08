@@ -1,13 +1,42 @@
 # Casos de prueba: crear una reserva
 
-## Datos comunes y precondiciones
+## Precondiciones comunes
 
-- La variable `baseUrl` está definida en Postman y apunta a `https://restful-booker.herokuapp.com`.
-- El servicio responde a `GET {{baseUrl}}/ping` con `201 Created`.
-- Para los casos de creación se enviará `Content-Type: application/json`.
-- Se usarán datos ficticios únicos para poder identificar las reservas de cada caso.
-- No se requiere autenticación para `POST /booking`.
+- El servicio responde a `GET /ping`.
+- La variable `baseUrl` está definida en Postman.
+- Cada caso usa un `firstname` propio: `Ana` más el identificador del caso sin guiones (por ejemplo, `AnaCP002`), para localizar sus datos entre los de otras personas.
 - No se incluirán tokens ni credenciales en estos casos.
+
+## Datos base (DB-01)
+
+```json
+{
+  "firstname": "Ana<ID>",
+  "lastname": "Prueba",
+  "totalprice": 150,
+  "depositpaid": true,
+  "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-15" },
+  "additionalneeds": "Desayuno"
+}
+```
+
+`<ID>` se sustituye por el identificador del caso, sin guiones.
+
+
+## Análisis de particiones de `totalprice`
+
+La documentación define `totalprice` como un campo numérico, pero no especifica un rango válido ni indica si acepta cero o valores negativos. Por eso, esos comportamientos se verificarán mediante pruebas; no se consideran reglas documentadas.
+
+| Clase de equivalencia | Representante | Tipo de dato | Resultado esperado y fuente |
+|---|---:|---|---|
+| Número positivo | `150` | Número | **Documentación:** el campo es numérico. La respuesta concreta de la API se registra durante la ejecución. |
+| Cero | `0` | Número | **Por verificar:** la documentación no indica si cero es válido. |
+| Número negativo | `-1` | Número | **Por verificar:** la documentación no define un valor mínimo. |
+| Texto no numérico | `"abc"` | Texto | **Documentación:** el campo está definido como numérico. Se espera rechazo por convención, pero la respuesta concreta queda **por verificar**. |
+
+### Valores límite exploratorios
+
+Se probarán `-1`, `0` y `1` para observar el comportamiento alrededor de cero. Son valores exploratorios, no límites oficiales de la API. La documentación tampoco define un límite superior.
 
 ---
 
@@ -21,6 +50,8 @@
 | **Historia y criterio** | HU-001 / CA-001.1 |
 | **Técnica de diseño** | Partición de equivalencia: datos válidos |
 | **Fuente del resultado esperado** | Documentación |
+
+**Precondiciones:** las comunes.
 
 **Datos de prueba:**
 
@@ -58,7 +89,7 @@
 
 ---
 
-### CP-MAN-002: Intentar crear una reserva sin el apellido requerido
+### CP-MAN-002: Intentar crear una reserva sin el campo `lastname`
 
 | Campo | Valor |
 |---|---|
@@ -69,9 +100,11 @@
 | **Técnica de diseño** | Partición de equivalencia: campo requerido ausente |
 | **Fuente del resultado esperado** | Convención; por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás campos deben mantenerse válidos.
+DB-01 con `firstname` = `AnaCP002` y **sin** el campo `lastname`. Se asume que `lastname` es necesario porque figura en el cuerpo documentado, aunque la documentación no indica qué campos son obligatorios.
 
 **Pasos:**
 
@@ -102,6 +135,8 @@ Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás
 | **Historia y criterio** | HU-001 / CA-001.1, CA-001.3 |
 | **Técnica de diseño** | Flujo de creación y consulta |
 | **Fuente del resultado esperado** | Documentación para las respuestas exitosas; Convención; por verificar para la coincidencia de datos |
+
+**Precondiciones:** las comunes.
 
 **Datos de prueba:**
 
@@ -146,13 +181,15 @@ Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-008 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar |
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `totalprice: 0` y un `firstname` único, por ejemplo `AnaCP004`.
+DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
 
 **Pasos:**
 
@@ -178,13 +215,15 @@ Usar un cuerpo válido, con `totalprice: 0` y un `firstname` único, por ejemplo
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-008 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar|
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `totalprice: -1` y un `firstname` único, por ejemplo `AnaCP005`.
+DB-01 con `totalprice: -1` y `firstname` = `AnaCP005`.
 
 **Pasos:**
 
@@ -210,13 +249,15 @@ Usar un cuerpo válido, con `totalprice: -1` y un `firstname` único, por ejempl
 | **Tipo** | Negativo / Validación |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-016 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / CA-001.4 |
 | **Técnica de diseño** | Partición de equivalencia: tipo de dato incorrecto |
 | **Fuente del resultado esperado** | Documentación para el tipo Number; Convención; por verificar para el rechazo |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `"totalprice": "abc"` y un `firstname` único, por ejemplo `AnaCP006`.
+DB-01 con `"totalprice": "abc"` y `firstname` = `AnaCP006`.
 
 **Pasos:**
 
