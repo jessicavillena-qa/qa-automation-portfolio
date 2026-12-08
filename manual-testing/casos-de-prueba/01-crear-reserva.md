@@ -1,5 +1,26 @@
 # Casos de prueba: crear una reserva
 
+## Precondiciones comunes
+
+- El servicio responde a `GET /ping`.
+- La variable `baseUrl` está definida en Postman.
+- Cada caso usa un `firstname` propio: `Ana` más el identificador del caso sin guiones (por ejemplo, `AnaCP002`), para localizar sus datos entre los de otras personas.
+
+## Datos base (DB-01)
+
+```json
+{
+  "firstname": "Ana<ID>",
+  "lastname": "Prueba",
+  "totalprice": 150,
+  "depositpaid": true,
+  "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-15" },
+  "additionalneeds": "Desayuno"
+}
+```
+
+`<ID>` se sustituye por el identificador del caso, sin guiones.
+
 ## Datos comunes y precondiciones
 
 - La variable `baseUrl` está definida en Postman y apunta a `https://restful-booker.herokuapp.com`.
@@ -21,6 +42,8 @@
 | **Historia y criterio** | HU-001 / CA-001.1 |
 | **Técnica de diseño** | Partición de equivalencia: datos válidos |
 | **Fuente del resultado esperado** | Documentación |
+
+**Precondiciones:** las comunes.
 
 **Datos de prueba:**
 
@@ -58,7 +81,7 @@
 
 ---
 
-### CP-MAN-002: Intentar crear una reserva sin el apellido requerido
+### CP-MAN-002: Intentar crear una reserva sin el campo `lastname`
 
 | Campo | Valor |
 |---|---|
@@ -69,9 +92,11 @@
 | **Técnica de diseño** | Partición de equivalencia: campo requerido ausente |
 | **Fuente del resultado esperado** | Convención; por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás campos deben mantenerse válidos.
+DB-01 con `firstname` = `AnaCP002` y **sin** el campo `lastname`. Se asume que `lastname` es necesario porque figura en el cuerpo documentado, aunque la documentación no indica qué campos son obligatorios.
 
 **Pasos:**
 
@@ -102,6 +127,8 @@ Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás
 | **Historia y criterio** | HU-001 / CA-001.1, CA-001.3 |
 | **Técnica de diseño** | Flujo de creación y consulta |
 | **Fuente del resultado esperado** | Documentación para las respuestas exitosas; Convención; por verificar para la coincidencia de datos |
+
+**Precondiciones:** las comunes.
 
 **Datos de prueba:**
 
@@ -150,9 +177,11 @@ Usar un cuerpo válido como el de CP-MAN-001, pero omitir `lastname`. Los demás
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `totalprice: 0` y un `firstname` único, por ejemplo `AnaCP004`.
+DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
 
 **Pasos:**
 
@@ -182,9 +211,11 @@ Usar un cuerpo válido, con `totalprice: 0` y un `firstname` único, por ejemplo
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `totalprice: -1` y un `firstname` único, por ejemplo `AnaCP005`.
+DB-01 con `totalprice: -1` y `firstname` = `AnaCP005`.
 
 **Pasos:**
 
@@ -214,9 +245,11 @@ Usar un cuerpo válido, con `totalprice: -1` y un `firstname` único, por ejempl
 | **Técnica de diseño** | Partición de equivalencia: tipo de dato incorrecto |
 | **Fuente del resultado esperado** | Documentación para el tipo Number; Convención; por verificar para el rechazo |
 
+**Precondiciones:** las comunes.
+
 **Datos de prueba:**
 
-Usar un cuerpo válido, con `"totalprice": "abc"` y un `firstname` único, por ejemplo `AnaCP006`.
+DB-01 con `"totalprice": "abc"` y `firstname` = `AnaCP006`.
 
 **Pasos:**
 
