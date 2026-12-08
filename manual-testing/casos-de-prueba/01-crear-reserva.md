@@ -5,6 +5,7 @@
 - El servicio responde a `GET /ping`.
 - La variable `baseUrl` está definida en Postman.
 - Cada caso usa un `firstname` propio: `Ana` más el identificador del caso sin guiones (por ejemplo, `AnaCP002`), para localizar sus datos entre los de otras personas.
+- No se incluirán tokens ni credenciales en estos casos.
 
 ## Datos base (DB-01)
 
@@ -21,14 +22,6 @@
 
 `<ID>` se sustituye por el identificador del caso, sin guiones.
 
-## Datos comunes y precondiciones
-
-- La variable `baseUrl` está definida en Postman y apunta a `https://restful-booker.herokuapp.com`.
-- El servicio responde a `GET {{baseUrl}}/ping` con `201 Created`.
-- Para los casos de creación se enviará `Content-Type: application/json`.
-- Se usarán datos ficticios únicos para poder identificar las reservas de cada caso.
-- No se requiere autenticación para `POST /booking`.
-- No se incluirán tokens ni credenciales en estos casos.
 
 ## Análisis de particiones de `totalprice`
 
