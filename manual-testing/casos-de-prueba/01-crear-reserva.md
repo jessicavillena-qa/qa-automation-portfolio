@@ -30,6 +30,21 @@
 - No se requiere autenticación para `POST /booking`.
 - No se incluirán tokens ni credenciales en estos casos.
 
+## Análisis de particiones de `totalprice`
+
+La documentación define `totalprice` como un campo numérico, pero no especifica un rango válido ni indica si acepta cero o valores negativos. Por eso, esos comportamientos se verificarán mediante pruebas; no se consideran reglas documentadas.
+
+| Clase de equivalencia | Representante | Tipo de dato | Resultado esperado y fuente |
+|---|---:|---|---|
+| Número positivo | `150` | Número | **Documentación:** el campo es numérico. La respuesta concreta de la API se registra durante la ejecución. |
+| Cero | `0` | Número | **Por verificar:** la documentación no indica si cero es válido. |
+| Número negativo | `-1` | Número | **Por verificar:** la documentación no define un valor mínimo. |
+| Texto no numérico | `"abc"` | Texto | **Documentación:** el campo está definido como numérico. Se espera rechazo por convención, pero la respuesta concreta queda **por verificar**. |
+
+### Valores límite exploratorios
+
+Se probarán `-1`, `0` y `1` para observar el comportamiento alrededor de cero. Son valores exploratorios, no límites oficiales de la API. La documentación tampoco define un límite superior.
+
 ---
 
 ### CP-MAN-001: Crear una reserva con todos los campos documentados
