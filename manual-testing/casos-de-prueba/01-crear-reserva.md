@@ -188,7 +188,7 @@ DB-01 con `firstname` = `AnaCP002` y **sin** el campo `lastname`. Se asume que `
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-008 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar |
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
@@ -222,7 +222,7 @@ DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-008 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar|
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
 
@@ -256,7 +256,7 @@ DB-01 con `totalprice: -1` y `firstname` = `AnaCP005`.
 | **Tipo** | Negativo / Validación |
 | **Prioridad** | Media |
 | **Requerimientos** | RF-016 |
-| **Historia y criterio** | HU-001 / Criterio pendiente de definir |
+| **Historia y criterio** | HU-001 / CA-001.4 |
 | **Técnica de diseño** | Partición de equivalencia: tipo de dato incorrecto |
 | **Fuente del resultado esperado** | Documentación para el tipo Number; Convención; por verificar para el rechazo |
 
