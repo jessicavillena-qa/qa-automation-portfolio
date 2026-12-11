@@ -6,6 +6,7 @@
 - La variable `baseUrl` está definida en Postman.
 - Cada caso usa un `firstname` propio: `Ana` más el identificador del caso sin guiones (por ejemplo, `AnaCP002`), para localizar sus datos entre los de otras personas.
 - No se incluirán tokens ni credenciales en estos casos.
+- Antes de cada ejecución, consultar GET {{baseUrl}}/booking con el filtro firstname del caso y confirmar que no devuelve resultados. Si devuelve alguno, añadir una letra al final del firstname (por ejemplo, AnaCP004b) y usarlo en todo el caso.
 
 ## Datos base (DB-01)
 
@@ -180,7 +181,7 @@ DB-01 con `firstname` = `AnaCP002` y **sin** el campo `lastname`. Se asume que `
 |---|---|
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
-| **Requerimientos** | RF-008 |
+| **Requerimientos** | RF-008, RF-016 |
 | **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar |
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
@@ -189,18 +190,20 @@ DB-01 con `firstname` = `AnaCP002` y **sin** el campo `lastname`. Se asume que `
 
 **Datos de prueba:**
 
-DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
+DB-01 con `totalprice` = 0 y `firstname` = `AnaCP004`.
 
 **Pasos:**
 
 1. Enviar `POST {{baseUrl}}/booking` con `totalprice` igual a `0`.
 2. Registrar el código de estado y el cuerpo de la respuesta.
 3. Si se devuelve un `bookingid`, consultarlo mediante `GET {{baseUrl}}/booking/:id` y registrar el resultado.
+4. En cualquier caso, consultar `GET {{baseUrl}}/booking` con el filtro `firstname=AnaCP004` y registrar si existe alguna reserva con ese nombre.
 
 **Resultado esperado:**
 
 - La documentación define `totalprice` como número, pero no indica si cero es un valor aceptado.
-- La aceptación o rechazo de este valor queda por verificar; registrar el comportamiento observado sin clasificarlo como defecto hasta contar con una regla aprobada.
+- La aceptación o rechazo de este valor queda por verificar; registrar el comportamiento observado sin clasificarlo como defecto hasta que exista una expectativa verificable.
+- Si la solicitud se rechaza, el paso 4 no debería encontrar ninguna reserva con ese nombre. Si se acepta, debería encontrar una, con el precio 0 (por verificar).
 
 **Resultado obtenido:** Pendiente (tarea 4.8)
 
@@ -214,7 +217,7 @@ DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
 |---|---|
 | **Tipo** | Límite / Por verificar |
 | **Prioridad** | Media |
-| **Requerimientos** | RF-008 |
+| **Requerimientos** | RF-008, RF-016 |
 | **Historia y criterio** | HU-001 / sin criterio: caso de comportamiento por verificar|
 | **Técnica de diseño** | Análisis de valores límite |
 | **Fuente del resultado esperado** | Por verificar |
@@ -223,18 +226,20 @@ DB-01 con `totalprice: 0` y un `firstname` = `AnaCP004`.
 
 **Datos de prueba:**
 
-DB-01 con `totalprice: -1` y `firstname` = `AnaCP005`.
+DB-01 con `totalprice` = -1 y `firstname` = `AnaCP005`.
 
 **Pasos:**
 
 1. Enviar `POST {{baseUrl}}/booking` con `totalprice` igual a `-1`.
 2. Registrar el código de estado y el cuerpo de la respuesta.
 3. Si se devuelve un `bookingid`, consultarlo mediante `GET {{baseUrl}}/booking/:id` y registrar el resultado.
+4. En cualquier caso, consultar `GET {{baseUrl}}/booking` con el filtro `firstname=AnaCP005` y registrar si existe alguna reserva con ese nombre.
 
 **Resultado esperado:**
 
 - La documentación define `totalprice` como número, pero no establece un valor mínimo ni indica si acepta valores negativos.
 - La aceptación o rechazo de este valor queda por verificar; registrar el comportamiento observado sin clasificarlo como defecto hasta contar con una regla aprobada.
+- Si la solicitud se rechaza, el paso 4 no debería encontrar ninguna reserva con ese nombre. Si se acepta, debería encontrar una, con el precio -1 (por verificar).
 
 **Resultado obtenido:** Pendiente (tarea 4.8)
 
