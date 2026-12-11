@@ -6,6 +6,7 @@
 - La variable `baseUrl` está definida en Postman.
 - Cada caso usa un `firstname` propio: `Ana` más el identificador del caso sin guiones (por ejemplo, `AnaCP002`), para localizar sus datos entre los de otras personas.
 - No se incluirán tokens ni credenciales en estos casos.
+- Antes de cada ejecución, consultar GET {{baseUrl}}/booking con el filtro firstname del caso y confirmar que no devuelve resultados. Si devuelve alguno, añadir una letra al final del firstname (por ejemplo, AnaCP004b) y usarlo en todo el caso.
 
 ## Datos base (DB-01)
 
