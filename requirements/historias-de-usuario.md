@@ -18,6 +18,7 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 - **CA-001.2 — Por verificar:** Dado que envió una solicitud cuando tengo un dato inválido 
 (ausencia del apellido requerido), entonces el sistema rechaza la solicitud.
 - **CA-001.3 — Por verificar:** Dado que creé una reserva y obtuve su identificador, cuando solicito consultarla, entonces comparo los campos devueltos con los que envié. La coincidencia entre ambas respuestas queda por verificar.
+- **CA-001.4 — Por verificar:** Dado que envío una reserva con un dato de tipo incorrecto (por ejemplo, `totalprice` como texto no numérico), cuando solicito crearla, entonces el sistema rechaza la solicitud y no crea la reserva. El código HTTP queda por verificar.
 
 ### HU-002: Consultar la lista de reservas
 
@@ -45,7 +46,6 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 - **CA-003.1 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva.
 - **CA-003.2 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva con sus datos.
 - **CA-003.3 — Por verificar:** Dado que tengo el identificador que no corresponde a una reserva existente y envío autenticación válida, cuando solicitó consultar la reserva, entonces el sistema informa que el recurso no existe. La documentación consultada no especifica una respuesta de error para este caso.
-- **CA-001.4 — Por verificar:** Dado que envío una reserva con un dato de tipo incorrecto (por ejemplo, `totalprice` como texto no numérico), cuando solicito crearla, entonces el sistema rechaza la solicitud y no crea la reserva. El código HTTP queda por verificar.
 
 ### HU-004: Obtener un token de autenticación
 
