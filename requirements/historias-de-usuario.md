@@ -55,9 +55,10 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-004.1 — Documentado:** Dado que envío credenciales válidas, descritas por la documentación, cuando solicitó autenticación, entonces el sistema devuelve un identificador de autenticación.
+- **CA-004.1 — Documentado:** Dado que envío credenciales válidas, descritas por la documentación, cuando solicito autenticación, entonces el sistema devuelve un identificador de autenticación.
 - **CA-004.2 — Documentado:** Dado que tengo autenticación válida descrita, cuando envío una solicitud en una operación protegida, entonces el sistema permite que la solicitud se procese de acuerdo con la operación.
-- **CA-004.3 — Por verificar:** Dado que envío credenciales inválidas, cuando solicitó autenticación con un nombre de usuario incorrecto y mantengo los demás datos de la solicitud válidos, entonces el sistema rechaza la solicitud de registro de autenticación. La respuesta para credenciales inválidas no está especificada en la documentación consultada.
+- **CA-004.3 — Por verificar:** Dado que envío credenciales inválidas, cuando solicito autenticación con un nombre de usuario incorrecto y mantengo los demás datos de la solicitud válidos, entonces el sistema rechaza la solicitud de registro de autenticación. La respuesta para credenciales inválidas no está especificada en la documentación consultada.
+- **CA-004.4 — Por verificar:** Dado que envío credenciales inválidas, cuando solicito autenticación con un nombre de usuario válido y mantengo los demás datos de la solicitud válidos, entonces el sistema rechaza la solicitud de registro de autenticación. La respuesta para credenciales inválidas no está especificada en la documentación consultada.
 
 ### HU-005: Actualizar una reserva completa
 
