@@ -4,12 +4,12 @@ Esta matriz relaciona cada requerimiento funcional con las historias y los crite
 
 | RF | Resumen | Fuente | HU | CA | CP | Resultado | Defectos |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-001 | Comprobar el estado del servicio | Documentación | HU-008 | CA-008.1, CA-008.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-001 | Comprobar el estado del servicio | Documentación | HU-008 | CA-008.1, CA-008.2 | CP-MAN-12 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-002 | Consultar la lista de identificadores de reservas | Documentación | HU-002 | CA-002.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
 | RF-003 | Filtrar reservas por nombre | Documentación | HU-002 | CA-002.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
 | RF-004 | Filtrar reservas por fechas | Documentación | HU-002 | CA-002.3, CA-002.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
-| RF-005 | Consultar una reserva por identificador y obtener sus campos documentados | Documentación | HU-003 | CA-003.1, CA-003.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
-| RF-006 | Obtener los campos documentados de una reserva | Documentación | HU-003, HU-002 | CA-003.2, CA-002.5 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-005 | Consultar una reserva por identificador y obtener sus campos documentados | Documentación | HU-003 | CA-003.1, CA-003.2 | CP-MAN-013 | Pendiente (4.8) | Pendiente (4.8) |
+| RF-006 | Obtener los campos documentados de una reserva | Documentación | HU-003, HU-002 | CA-003.2, CA-002.5 | CP-MAN-014, CP-MAN-015 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-007 | Obtener un token de autenticación | Documentación | HU-004 | CA-004.1 | CP-MAN-007 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-008 | Crear una reserva | Documentación | HU-001 | CA-001.1 | CP-MAN-001, CP-MAN-003, CP-MAN-004, CP-MAN-005 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-009 | Actualizar una reserva completa | Documentación | HU-005 | CA-005.1, CA-005.5 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
@@ -18,7 +18,7 @@ Esta matriz relaciona cada requerimiento funcional con las historias y los crite
 | RF-012 | Requerir autenticación para PUT, PATCH y DELETE | Documentación | HU-004, HU-005, HU-006, HU-007 | CA-004.2, CA-005.2, CA-006.2, CA-007.2 | CP-MAN-010, CP-MAN-011 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-013 | Comprobar el comportamiento ante credenciales inválidas | Convención; por verificar | HU-004 | CA-004.3, CA-004.4 | CP-MAN-008, CP-MAN-009 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-014 | Usar el mecanismo de autenticación documentado | Documentación | HU-005, HU-006, HU-007 | CA-005.1, CA-006.1, CA-007.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
-| RF-015 | Comprobar la consulta con un identificador inexistente | Convención; por verificar | HU-003 | CA-003.3 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-015 | Comprobar la consulta con un identificador inexistente | Convención; por verificar | HU-003 | CA-003.3 | CP-MAN-016 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-016 | Rechazar la creación con datos requeridos ausentes o inválidos | Convención; por verificar | HU-001 | CA-001.2, CA-001.4 | CP-MAN-002, CP-MAN-004, CP-MAN-005, CP-MAN-006 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-017 | Comprobar actualización o eliminación con un identificador inexistente | Convención; por verificar | HU-005, HU-006, HU-007 | CA-005.3, CA-006.5, CA-007.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
 | RF-018 | Comprobar el rechazo de actualizaciones con datos inválidos | Convención; por verificar | HU-005, HU-006 | CA-005.4, CA-006.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
