@@ -45,7 +45,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}`.
 4. Registrar el código de estado y los nombres de los campos devueltos.
 5. Comparar los valores de la respuesta con los enviados al crear la reserva.
 
@@ -83,7 +83,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` con el encabezado `Accept: application/json`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` con el encabezado `Accept: application/json`.
 4. Registrar el código de estado, el formato recibido y los nombres de los campos.
 5. Comparar los valores devueltos con los enviados al crear la reserva.
 
@@ -121,7 +121,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` con el encabezado `Accept: application/xml`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` con el encabezado `Accept: application/xml`.
 4. Registrar el código de estado, el formato recibido y los nombres de los elementos XML.
 5. Comparar los valores devueltos con los enviados al crear la reserva.
 
