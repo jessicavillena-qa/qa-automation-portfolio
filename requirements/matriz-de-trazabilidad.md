@@ -9,7 +9,7 @@ Esta matriz relaciona cada requerimiento funcional con las historias y los crite
 | RF-003 | Filtrar reservas por nombre | Documentación | HU-002 | CA-002.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
 | RF-004 | Filtrar reservas por fechas | Documentación | HU-002 | CA-002.3, CA-002.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
 | RF-005 | Consultar una reserva por identificador y obtener sus campos documentados | Documentación | HU-003 | CA-003.1, CA-003.2 | CP-MAN-013 | Pendiente (4.8) | Pendiente (4.8) |
-| RF-006 | Obtener los campos documentados de una reserva | Documentación | HU-003, HU-002 | CA-003.2, CA-002.5 | CP-MAN-014, CP-MAN-015 | Pendiente (4.8) | Pendiente (4.8) |
+| RF-006 | Solicitar la representación de una reserva en JSON o XML | Documentación | HU-003, HU-002 | CA-003.2, CA-002.5 | CP-MAN-014, CP-MAN-015 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-007 | Obtener un token de autenticación | Documentación | HU-004 | CA-004.1 | CP-MAN-007 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-008 | Crear una reserva | Documentación | HU-001 | CA-001.1 | CP-MAN-001, CP-MAN-003, CP-MAN-004, CP-MAN-005 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-009 | Actualizar una reserva completa | Documentación | HU-005 | CA-005.1, CA-005.5 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
