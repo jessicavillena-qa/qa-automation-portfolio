@@ -45,7 +45,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}`.
 4. Registrar el código de estado y los nombres de los campos devueltos.
 5. Comparar los valores de la respuesta con los enviados al crear la reserva.
 
@@ -83,7 +83,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` con el encabezado `Accept: application/json`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` con el encabezado `Accept: application/json`.
 4. Registrar el código de estado, el formato recibido y los nombres de los campos.
 5. Comparar los valores devueltos con los enviados al crear la reserva.
 
@@ -121,7 +121,7 @@
 
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba y `Content-Type: application/json`.
 2. Registrar el `bookingid` devuelto.
-3. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` con el encabezado `Accept: application/xml`.
+3. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` con el encabezado `Accept: application/xml`.
 4. Registrar el código de estado, el formato recibido y los nombres de los elementos XML.
 5. Comparar los valores devueltos con los enviados al crear la reserva.
 
@@ -151,21 +151,20 @@
 **Precondiciones:**
 
 - Aplican las precondiciones comunes.
-- Se selecciona un número improbable de muchas cifras como identificador.
-- Se asume que el identificador no corresponde a una reserva; la API no permite garantizar que ese número nunca vaya a existir.
+- Se asume que el identificador `987654321` no corresponde a ninguna reserva. La API no permite garantizar que nunca vaya a existir.
 
-**Datos de prueba:** un identificador numérico improbable, anotado en el registro de ejecución.
+**Datos de prueba:** identificador `987654321`. Tiene nueve cifras: es improbable y queda dentro del rango de un entero habitual.
 
 **Pasos:**
 
-1. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` usando el identificador elegido.
+1. Enviar `GET {{baseUrl}}/booking/987654321`.
 2. Registrar el código de estado y el cuerpo de la respuesta.
 3. Anotar si la respuesta informa que la reserva no existe.
 
 **Resultado esperado:**
 
-- Se espera que el sistema informe que no existe una reserva asociada al identificador.
-- El comportamiento exacto, el código HTTP y el cuerpo quedan por verificar.
+- La respuesta no contiene los campos de ninguna reserva (`firstname`, `lastname`, `totalprice`, `depositpaid`, `bookingdates`, `additionalneeds`).
+- Se espera que el sistema informe de que no existe una reserva asociada al identificador. El comportamiento exacto, el código HTTP y el cuerpo quedan por verificar.
 
 **Resultado obtenido:** Pendiente (tarea 4.8)
 

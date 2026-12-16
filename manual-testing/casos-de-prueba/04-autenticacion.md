@@ -161,9 +161,9 @@ Para la actualización con `PUT`, cambiar `lastname` a `"Actualizado"` y `totalp
 1. Enviar `POST {{baseUrl}}/auth` con `{{username}}` y `{{password}}`. Guardar el campo `token` en la variable local protegida `token`.
 2. Enviar `POST {{baseUrl}}/booking` con los datos de prueba.
 3. Registrar el `bookingid` devuelto. Usar únicamente ese ID en los pasos restantes.
-4. Enviar `PUT {{baseUrl}}/booking/{{bookingid}}` con los datos de actualización y los encabezados `Content-Type: application/json`, `Accept: application/json` y `Cookie: token={{token}}`.
+4. Enviar `PUT {{baseUrl}}/booking/{{bookingId}}` con los datos de actualización y los encabezados `Content-Type: application/json`, `Accept: application/json` y `Cookie: token={{token}}`.
 5. Registrar el código y los nombres de los campos de la respuesta, sin mostrar el token.
-6. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` y comparar los datos obtenidos con los enviados en la actualización.
+6. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` y comparar los datos obtenidos con los enviados en la actualización.
 
 **Resultado esperado:**
 
@@ -203,9 +203,9 @@ Para la actualización con `PUT`, cambiar `lastname` a `"Actualizado"` y `totalp
 1. Enviar `POST {{baseUrl}}/booking` con los datos de prueba.
 2. Registrar el `bookingid` devuelto. Usar únicamente ese ID en los pasos restantes.
 3. En **Authorization**, elegir **Basic Auth** y asignar `{{username}}` a Username y `{{password}}` a Password.
-4. Enviar `PUT {{baseUrl}}/booking/{{bookingid}}` con todos los campos de la reserva y los encabezados `Content-Type: application/json` y `Accept: application/json`.
+4. Enviar `PUT {{baseUrl}}/booking/{{bookingId}}` con todos los campos de la reserva y los encabezados `Content-Type: application/json` y `Accept: application/json`.
 5. Registrar el código de estado y los nombres de los campos de la respuesta.
-6. Enviar `GET {{baseUrl}}/booking/{{bookingid}}` y comparar los datos obtenidos con los enviados en la actualización.
+6. Enviar `GET {{baseUrl}}/booking/{{bookingId}}` y comparar los datos obtenidos con los enviados en la actualización.
 
 **Resultado esperado:**
 
