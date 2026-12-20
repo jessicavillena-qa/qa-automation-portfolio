@@ -24,7 +24,7 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Historia:** Como administrador del hotel, quiero consultar la lista de identificadores de reservas y aplicar los filtros documentados, para localizar reservas que cumplan mis criterios.
 
-**Requerimientos relacionados:** RF-002, RF-003, RF-004, RF-006
+**Requerimientos relacionados:** RF-002, RF-003, RF-004
 
 **Criterios de aceptación:**
 
@@ -33,7 +33,7 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 - **CA-002.3 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva y envío con el valor de fecha (en formato CCYY-MM-DD), entonces el sistema devuelve las reservas que cumplen la condición de fecha de entrada descrita por la documentación.
 - **CA-002.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva con un filtro para el que no hay coincidencias, entonces el sistema no muestra ninguna reserva. La documentación no especifica la representación de una lista sin coincidencias.
 - **CA-002.5 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reservas y envío el filtro (por ejemplo, apellido) con un valor que corresponde a una reserva, entonces el sistema devuelve las reservas que corresponden al filtro enviado.
-
+- **CA-002.6 — Documentado:** Dado que existe una reserva y envío autenticación válida,, cuando consulto la lista con el filtro `checkout` en formato `CCYY-MM-DD`, entonces el sistema devuelve las reservas cuya fecha de salida es mayor o igual a la fecha indicada en el filtro.
 
 ### HU-003: Consultar una reserva
 
