@@ -5,9 +5,9 @@ Esta matriz relaciona cada requerimiento funcional con las historias y los crite
 | RF | Resumen | Fuente | HU | CA | CP | Resultado | Defectos |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | RF-001 | Comprobar el estado del servicio | Documentación | HU-008 | CA-008.1, CA-008.2 | CP-MAN-012 | Pendiente (4.8) | Pendiente (4.8) |
-| RF-002 | Consultar la lista de identificadores de reservas | Documentación | HU-002 | CA-002.1 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
-| RF-003 | Filtrar reservas por nombre | Documentación | HU-002 | CA-002.2 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
-| RF-004 | Filtrar reservas por fechas | Documentación | HU-002 | CA-002.3, CA-002.4 | Pendiente (4.6) | Pendiente (4.8) | Pendiente (4.8) |
+| RF-002 | Consultar la lista de identificadores de reservas | Documentación | HU-002 | CA-002.1 | CP-MAN-017 | Pendiente (4.8) | Pendiente (4.8) |
+| RF-003 | Filtrar reservas por nombre | Documentación | HU-002 | CA-002.2 | CP-MAN-018, CP-MAN-019, CP-MAN-020 | Pendiente (4.8) | Pendiente (4.8) |
+| RF-004 | Filtrar reservas por fechas | Documentación | HU-002 | CA-002.3, CA-002.4 | CP-MAN-021, CP-MAN-022, CP-MAN-023, CP-MAN-024, CP-MAN-025, CP-MAN-026, CP-MAN-027, CP-MAN-028 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-005 | Consultar una reserva por identificador y obtener sus campos documentados | Documentación | HU-003 | CA-003.1, CA-003.2 | CP-MAN-013 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-006 | Solicitar la representación de una reserva en JSON o XML | Documentación | HU-003, HU-002 | CA-003.2, CA-002.5 | CP-MAN-014, CP-MAN-015 | Pendiente (4.8) | Pendiente (4.8) |
 | RF-007 | Obtener un token de autenticación | Documentación | HU-004 | CA-004.1 | CP-MAN-007 | Pendiente (4.8) | Pendiente (4.8) |
