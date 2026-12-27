@@ -28,12 +28,11 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-002.1 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reservas sin ningún filtro, entonces el sistema devuelve una lista de objetos que contienen todos los campos completos de la lista.
-- **CA-002.2 — Documentado:** Dado que existe una reserva y  envío autenticación válida, cuando consulto la lista de reserva con el filtro (por ejemplo de nombre) con un valor que corresponde a una reserva, entonces el sistema devuelve las reservas que contienen los datos del filtro enviado.
-- **CA-002.3 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva y envío con el valor de fecha (en formato CCYY-MM-DD), entonces el sistema devuelve las reservas que cumplen la condición de fecha de entrada descrita por la documentación.
-- **CA-002.4 — Por verificar:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reserva con un filtro para el que no hay coincidencias, entonces el sistema no muestra ninguna reserva. La documentación no especifica la representación de una lista sin coincidencias.
-- **CA-002.5 — Documentado:** Dado que existe una reserva y envío autenticación válida, cuando consulto la lista de reservas y envío el filtro (por ejemplo, apellido) con un valor que corresponde a una reserva, entonces el sistema devuelve las reservas que corresponden al filtro enviado.
-- **CA-002.6 — Documentado:** Dado que existe una reserva y envío autenticación válida,, cuando consulto la lista con el filtro `checkout` en formato `CCYY-MM-DD`, entonces el sistema devuelve las reservas cuya fecha de salida es mayor o igual a la fecha indicada en el filtro.
+- **CA-002.1 — Documentado:** Dado que existe una reserva, cuando consulto la lista de reservas sin ningún filtro, entonces el sistema devuelve una lista de los identificadores de las reservas.
+- **CA-002.2 — Documentado:** Dado que existe una reserva con `firstname` y `lastname` conocidos, cuando consulto la lista filtrando por `firstname` o `lastname` con el valor de esa reserva, entonces el sistema devuelve el identificador de la reserva que coincide con el filtro.
+- **CA-002.3 — Documentado:** Dado que existe una reserva, cuando consulto la lista de reserva y envío con el valor de fecha (en formato CCYY-MM-DD), entonces el sistema devuelve las reservas que cumplen la condición de fecha de entrada descrita por la documentación.
+- **CA-002.4 — Por verificar:** Dado que existe una reserva, cuando consulto la lista de reserva con un filtro para el que no hay coincidencias, entonces el sistema no muestra ninguna reserva. La documentación no especifica la representación de una lista sin coincidencias.
+- **CA-002.6 — Documentado:** Dado que existe una reserva, cuando consulto la lista con el filtro `checkout` en formato `CCYY-MM-DD`, entonces el sistema devuelve las reservas cuya fecha de salida es mayor o igual a la fecha indicada en el filtro.
 
 ### HU-003: Consultar una reserva
 
@@ -43,9 +42,10 @@ Los roles por ejemplo, “cliente del hotel” o "administrador" son una interpr
 
 **Criterios de aceptación:**
 
-- **CA-003.1 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva.
-- **CA-003.2 — Documentado:** Dado que tengo el identificador de una reserva existente y envío autenticación válida, cuando consulto el identificador, entonces el sistema devuelve la reserva con sus datos.
-- **CA-003.3 — Por verificar:** Dado que tengo el identificador que no corresponde a una reserva existente y envío autenticación válida, cuando solicitó consultar la reserva, entonces el sistema informa que el recurso no existe. La documentación consultada no especifica una respuesta de error para este caso.
+- **CA-003.1 — Documentado:** Dado que tengo el identificador de una reserva existente, cuando consulto el identificador, entonces el sistema devuelve la reserva.
+- **CA-003.2 — Documentado:** Dado que tengo el identificador de una reserva existente, cuando consulto el identificador con el encabezado `Accept: application/json`, entonces el sistema responde con la representación JSON de la reserva y sus campos documentados.
+- **CA-003.3 — Por verificar:** Dado que tengo el identificador que no corresponde a una reserva existente, cuando solicito consultar la reserva, entonces el sistema informa que el recurso no existe. La documentación consultada no especifica una respuesta de error para este caso.
+- **CA-003.4 — Documentado:** Dado que tengo el identificador de una reserva existente, cuando consulto el identificador con el encabezado `Accept: application/xml`, entonces el sistema responde con la representación XML de la reserva y sus campos documentados.
 
 ### HU-004: Obtener un token de autenticación
 
