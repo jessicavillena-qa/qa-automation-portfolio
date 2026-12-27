@@ -122,7 +122,7 @@ Usar estos datos cuando un caso indique que necesita crear una reserva. Sustitui
 | **Tipo** | Positivo |
 | **Prioridad** | Media: verifica el filtro documentado por apellido. |
 | **Requerimientos** | RF-003 |
-| **Historia y criterio** | HU-002 / CA-002.5 |
+| **Historia y criterio** | HU-002 / CA-002.2 |
 | **Técnica de diseño** | Partición de equivalencia (clase: `lastname` coincidente) |
 | **Fuente del resultado esperado** | Documentación |
 

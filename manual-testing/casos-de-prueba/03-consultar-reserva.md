@@ -106,7 +106,7 @@
 | **Tipo** | Positivo |
 | **Prioridad** | Media: comprueba la segunda representación documentada de la consulta. |
 | **Requerimientos** | RF-006 |
-| **Historia y criterio** | HU-003 / CA-003.2 |
+| **Historia y criterio** | HU-003 / CA-003.4 |
 | **Técnica de diseño** | Partición de equivalencia (clase: encabezado `Accept: application/xml`) |
 | **Fuente del resultado esperado** | Documentación |
 
